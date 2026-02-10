@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f3f6f9;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* Header */
+.header {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.header p {
+    color: #666;
+    margin: 6px 0 15px;
+}
+
+.header-actions .btn {
+    margin-right: 10px;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.primary { background: #2b6cb0; color: white; }
+.light { background: #e2e8f0; }
+.success { background: #38a169; color: white; }
+.danger { background: #e53e3e; color: white; }
+
+/* Stats */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-box {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+}
+
+.stat-box h2 {
+    color: #2b6cb0;
+}
+
+/* Section */
+.section-title {
+    margin-bottom: 15px;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Complaint Card */
+.complaint-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.card-header h3 {
+    margin: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    flex: 1;
+}
+
+.desc {
+    margin: 10px 0;
+    color: #4a5568;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Status */
+.status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.resolved {
+    background: #c6f6d5;
+    color: #065f46;
+}
+
+.rejected {
+    background: #fecaca;
+    color: #7f1d1d;
+}
+
+/* Citizen */
+.citizen {
+    background: #f7fafc;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+/* Actions */
+.actions {
+    margin-top: 10px;
+}
+
+.actions select {
+    padding: 7px;
+    border-radius: 6px;
+    margin-right: 10px;
+}
+
+/* Meta/Text wrapping */
+p {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}

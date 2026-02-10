@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-panel.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage and track city complaints efficiently</p>
+
+        <div class="header-actions">
+            <button class="btn light">Submit Complaint</button>
+            <button class="btn primary">Admin Panel</button>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box"><p>Total</p><h2>3</h2></div>
+        <div class="stat-box"><p>Pending</p><h2>1</h2></div>
+        <div class="stat-box"><p>Resolved</p><h2>1</h2></div>
+        <div class="stat-box"><p>Rejected</p><h2>1</h2></div>
+    </div>
+
+    <h2 class="section-title">All Complaints</h2>
+
+    <div class="filters">
+        <select>
+            <option>All Status</option>
+            <option>Pending</option>
+            <option>Resolved</option>
+            <option>Rejected</option>
+        </select>
+        <select><option>All Categories</option></select>
+        <button class="btn success">Apply Filters</button>
+    </div>
+
+    <div class="complaint-card">
+        <div class="card-header">
+            <h3>#1 – Broken Street Light</h3>
+            <span class="status rejected" id="status-1">Rejected</span>
+        </div>
+
+        <p class="desc">Street light near the park has been non-functional for a week.</p>
+
+        <p><b>Category:</b> Street Lighting</p>
+
+        <div class="citizen">
+            <p><b>Citizen:</b> John Doe</p>
+            <p><b>Email:</b> john@email.com</p>
+            <p><b>Phone:</b> +1234567890</p>
+        </div>
+
+        <div class="actions">
+            <select onchange="updateStatus(this, 'status-1')">
+                <option disabled selected>Update Status</option>
+                <option value="pending">Pending</option>
+                <option value="resolved">Resolved</option>
+                <option value="rejected">Rejected</option>
+            </select>
+
+            <button class="btn danger">Delete</button>
+        </div>
+    </div>
+
+    <div class="complaint-card">
+        <div class="card-header">
+            <h3>#2 – Pothole on Highway</h3>
+            <span class="status pending" id="status-2">Pending</span>
+        </div>
+
+        <p class="desc">Large pothole causing traffic issues and vehicle damage.</p>
+
+        <p><b>Category:</b> Road Maintenance</p>
+
+        <div class="actions">
+            <select onchange="updateStatus(this, 'status-2')">
+                <option disabled selected>Update Status</option>
+                <option value="pending">Pending</option>
+                <option value="resolved">Resolved</option>
+                <option value="rejected">Rejected</option>
+            </select>
+
+            <button class="btn danger">Delete</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="status.js"></script>
+</body>
+</html>

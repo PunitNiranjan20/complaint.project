@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Tracker System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin-panel.css">
+    <style>
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            border-bottom-color: #007bff;
+            color: #007bff;
+            font-weight: bold;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgb(71, 73, 213);
+            color: white;
+            border-radius: 8px;
+        }
+        .navbar h2 {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h2> Complaint / Issue Tracker</h2>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('user')"> User Portal</button>
+            <button class="tab-btn" onclick="switchTab('admin')"> Admin Panel</button>
+        </div>
+    </nav>
+
+    <div id="user" class="tab-content active">
+        <div class="complaint-container">
+            <div class="form">
+                <h3> Submit a New Complaint</h3>
+                <form id="complaintForm">
+                    <label>Category *</label><br>
+                    <input type="text" id="category" placeholder="e.g., Street Lighting, Road Maintenance" required><br><br>
+
+                    <label>Location *</label><br>
+                    <input type="text" id="location" placeholder="e.g., Main Street, Downtown" required><br><br>
+
+                    <label>Subject *</label><br>
+                    <input type="text" id="subject" placeholder="Brief title of the issue" required><br><br>
+
+                    <label>Description *</label><br>
+                    <textarea id="description" placeholder="Detailed description of the issue" required></textarea><br><br>
+
+                    <button type="submit">Submit Complaint</button>
+                </form>
+                <div id="complaintList" class="complaint"></div>
+            </div>
+        </div>
+    </div>
+    <div id="admin" class="tab-content">
+        <div class="container">
+            <div class="header">
+                <h1>Admin Dashboard</h1>
+                <p>Manage and track city complaints efficiently</p>
+            </div>
+            <div class="stats">
+                <div class="stat-box"><p>Total</p><h2 id="stat-total">0</h2></div>
+                <div class="stat-box"><p>Pending</p><h2 id="stat-pending">0</h2></div>
+                <div class="stat-box"><p>Resolved</p><h2 id="stat-resolved">0</h2></div>
+                <div class="stat-box"><p>Rejected</p><h2 id="stat-rejected">0</h2></div>
+            </div>
+            <h2 class="section-title">All Complaints</h2>
+
+            <div class="filters">
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+                <button class="btn success" onclick="filterComplaints()">Apply Filters</button>
+            </div>
+            <div id="adminComplaintsList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
